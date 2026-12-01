@@ -6,7 +6,9 @@ import AppFooter from "@/components/AppFooter.vue";
 <template>
   <app-header />
 
-  <main class="mx-auto max-w-6xl px-4 py-10"></main>
+  <main class="mx-auto max-w-6xl px-4 py-10">
+    <router-view />
+  </main>
 
   <app-footer />
 </template>
