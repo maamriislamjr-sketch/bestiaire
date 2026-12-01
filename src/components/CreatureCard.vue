@@ -1,7 +1,12 @@
 <script setup>
+import { useBestiaryStore } from "@/stores/bestiary";
+
 defineProps({
   creature: Object,
 });
+
+// Les actions se déstructurent directement (pas besoin de storeToRefs)
+const { toggleFavorite } = useBestiaryStore();
 </script>
 
 <template>
@@ -50,9 +55,15 @@ defineProps({
     <div class="mt-4 flex gap-2">
       <button
         type="button"
-        class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest text-sang hover:bg-sang hover:text-papier"
+        class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest"
+        :class="
+          creature.isFavorite
+            ? 'bg-sang text-papier'
+            : 'text-sang hover:bg-sang hover:text-papier'
+        "
+        @click="toggleFavorite(creature.id)"
       >
-        ♡ Ajouter aux favoris
+        {{ creature.isFavorite ? "♥ En favori" : "♡ Ajouter aux favoris" }}
       </button>
       <button
         type="button"
