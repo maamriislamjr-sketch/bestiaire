@@ -1,4 +1,12 @@
-<script setup></script>
+<script setup>
+import { storeToRefs } from "pinia";
+import { useBestiaryStore } from "@/stores/bestiary";
+
+const store = useBestiaryStore();
+const { favorites, favoritesCount, totalHp, totalAttack, averageAttack } =
+  storeToRefs(store);
+const { toggleFavorite } = store;
+</script>
 
 <template>
   <aside
@@ -13,59 +21,51 @@
     <h2 class="font-title text-3xl text-ocre">Mes favoris</h2>
     <hr class="my-4 border-papier/20" />
 
-    <ul class="space-y-3">
-      <li class="flex items-center justify-between gap-2">
+    <ul v-if="favoritesCount" class="space-y-3">
+      <li
+        v-for="creature in favorites"
+        :key="creature.id"
+        class="flex items-center justify-between gap-2"
+      >
         <div>
           <p class="font-display text-xl leading-5 text-ocre">
-            La Chose des roseaux
+            {{ creature.name }}
           </p>
-          <p class="text-base text-papier/70">♥ 40 · ♠ 12</p>
+          <p class="text-base text-papier/70">
+            ♥ {{ creature.hp }} · ♠ {{ creature.attack }}
+          </p>
         </div>
         <button
           type="button"
-          aria-label="Retirer La Chose des roseaux des favoris"
+          :aria-label="'Retirer ' + creature.name + ' des favoris'"
           class="border border-papier/40 px-2 text-papier/70 hover:border-sang hover:text-sang"
-        >
-          ✕
-        </button>
-      </li>
-      <li class="flex items-center justify-between gap-2">
-        <div>
-          <p class="font-display text-xl leading-5 text-ocre">
-            Le Veilleur du phare
-          </p>
-          <p class="text-base text-papier/70">♥ 55 · ♠ 18</p>
-        </div>
-        <button
-          type="button"
-          aria-label="Retirer Le Veilleur du phare des favoris"
-          class="border border-papier/40 px-2 text-papier/70 hover:border-sang hover:text-sang"
+          @click="toggleFavorite(creature.id)"
         >
           ✕
         </button>
       </li>
     </ul>
 
-    <p class="hidden text-papier/70">
+    <p v-else class="text-papier/70">
       Aucun favori pour l'instant. Qui oses-tu inviter à la séance ?
     </p>
 
     <dl class="mt-6 space-y-2 border-t-2 border-papier/20 pt-4">
       <div class="flex justify-between font-display text-xl tracking-widest">
         <dt>FAVORIS</dt>
-        <dd class="text-ocre">2</dd>
+        <dd class="text-ocre">{{ favoritesCount }}</dd>
       </div>
       <div class="flex justify-between font-display text-xl tracking-widest">
         <dt>PV TOTAUX</dt>
-        <dd class="text-ocre">95</dd>
+        <dd class="text-ocre">{{ totalHp }}</dd>
       </div>
       <div class="flex justify-between font-display text-xl tracking-widest">
         <dt>ATTAQUE TOTALE</dt>
-        <dd class="text-ocre">30</dd>
+        <dd class="text-ocre">{{ totalAttack }}</dd>
       </div>
       <div class="flex justify-between font-display text-xl tracking-widest">
         <dt>ATTAQUE MOYENNE</dt>
-        <dd class="text-ocre">15.0</dd>
+        <dd class="text-ocre">{{ averageAttack.toFixed(1) }}</dd>
       </div>
     </dl>
   </aside>

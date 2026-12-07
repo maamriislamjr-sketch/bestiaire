@@ -70,6 +70,22 @@ export const useBestiaryStore = defineStore("bestiary", () => {
 
   // ---- Getters ----
   const creaturesCount = computed(() => creatures.value.length);
+  const favorites = computed(() => creatures.value.filter((c) => c.isFavorite));
+
+  const favoritesCount = computed(() => favorites.value.length);
+
+  const totalHp = computed(() =>
+    favorites.value.reduce((sum, c) => sum + c.hp, 0),
+  );
+
+  const totalAttack = computed(() =>
+    favorites.value.reduce((sum, c) => sum + c.attack, 0),
+  );
+
+  // 0 s'il n'y a aucun favori, pour éviter une division par zéro (NaN)
+  const averageAttack = computed(() =>
+    favoritesCount.value ? totalAttack.value / favoritesCount.value : 0,
+  );
   // ---- Actions ----
   const findById = (id) => creatures.value.find((c) => c.id === id);
 
@@ -82,5 +98,15 @@ export const useBestiaryStore = defineStore("bestiary", () => {
     creatures.value = creatures.value.filter((c) => c.id !== id);
   }
 
-  return { creatures, creaturesCount, toggleFavorite, remove };
+  return {
+    creatures,
+    creaturesCount,
+    favorites,
+    favoritesCount,
+    totalHp,
+    totalAttack,
+    averageAttack,
+    toggleFavorite,
+    remove,
+  };
 });
