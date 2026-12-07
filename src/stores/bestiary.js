@@ -98,6 +98,13 @@ export const useBestiaryStore = defineStore("bestiary", () => {
     creatures.value = creatures.value.filter((c) => c.id !== id);
   }
 
+  // Nouvel id = plus grand id existant + 1 (jamais de doublon)
+  function add(creature) {
+    const nextId =
+      creatures.value.reduce((max, c) => Math.max(max, c.id), 0) + 1;
+    creatures.value.push({ ...creature, id: nextId, isFavorite: false });
+  }
+
   return {
     creatures,
     creaturesCount,
@@ -108,5 +115,6 @@ export const useBestiaryStore = defineStore("bestiary", () => {
     averageAttack,
     toggleFavorite,
     remove,
+    add,
   };
 });

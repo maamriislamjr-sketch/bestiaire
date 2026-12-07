@@ -1,5 +1,10 @@
 <script setup>
 import { ref } from "vue";
+import { useRouter } from "vue-router";
+import { useBestiaryStore } from "@/stores/bestiary";
+
+const { add } = useBestiaryStore();
+const router = useRouter();
 
 // Valeurs saisies (locales au formulaire, pas dans le store)
 const name = ref("");
@@ -46,7 +51,18 @@ function validate() {
 
 function invoke() {
   if (!validate()) return;
-  console.log("Formulaire valide");
+
+  add({
+    name: name.value.trim(),
+    type: type.value,
+    hp: hp.value,
+    attack: attack.value,
+    defense: defense.value,
+    legend: legend.value.trim(),
+  });
+
+  // Retour automatique à l'écran 1
+  router.push({ name: "bestiary" });
 }
 </script>
 
