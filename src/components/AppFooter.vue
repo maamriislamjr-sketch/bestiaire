@@ -1,4 +1,6 @@
-<script setup></script>
+<script setup>
+// Pied de page commun aux deux écrans (contenu fixe, aucune logique)
+</script>
 
 <template>
   <footer

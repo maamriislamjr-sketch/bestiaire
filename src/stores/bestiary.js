@@ -1,6 +1,8 @@
 import { defineStore } from "pinia";
 import { ref, computed } from "vue";
 
+// Les 6 créatures de départ du README, aucune en favori.
+// Servent au premier lancement et quand la sauvegarde est vide ou invalide.
 const DEFAULT_CREATURES = [
   {
     id: 1,
@@ -64,16 +66,23 @@ const DEFAULT_CREATURES = [
   },
 ];
 
+// Mémoire commune de l'application ("setup store", comme cart.js du panier) :
+// state = données (ref), getters = valeurs déduites (computed), actions = gestes (fonctions)
 export const useBestiaryStore = defineStore("bestiary", () => {
   // ---- State ----
+  // La seule donnée : la liste des créatures. Chacune porte son isFavorite,
+  // donc bannir une créature retire aussi son favori, sans rien à synchroniser.
+  // structuredClone copie les créatures de départ : DEFAULT_CREATURES reste intact.
   const creatures = ref(structuredClone(DEFAULT_CREATURES));
 
   // ---- Getters ----
+  // Jamais stockés : recalculés à chaque changement, donc toujours justes
   const creaturesCount = computed(() => creatures.value.length);
   const favorites = computed(() => creatures.value.filter((c) => c.isFavorite));
 
   const favoritesCount = computed(() => favorites.value.length);
 
+  // reduce additionne en partant de 0 : sans favori, le total vaut 0
   const totalHp = computed(() =>
     favorites.value.reduce((sum, c) => sum + c.hp, 0),
   );
@@ -86,14 +95,18 @@ export const useBestiaryStore = defineStore("bestiary", () => {
   const averageAttack = computed(() =>
     favoritesCount.value ? totalAttack.value / favoritesCount.value : 0,
   );
+
   // ---- Actions ----
+  // Outil interne (pas dans le return) : retrouve une créature par son id
   const findById = (id) => creatures.value.find((c) => c.id === id);
 
+  // Ajoute ou retire des favoris (! inverse true / false)
   function toggleFavorite(id) {
     const creature = findById(id);
     if (creature) creature.isFavorite = !creature.isFavorite;
   }
 
+  // Bannit : crée une nouvelle liste sans cette créature et remplace l'ancienne
   function remove(id) {
     creatures.value = creatures.value.filter((c) => c.id !== id);
   }
@@ -105,6 +118,7 @@ export const useBestiaryStore = defineStore("bestiary", () => {
     creatures.value.push({ ...creature, id: nextId, isFavorite: false });
   }
 
+  // Seul ce qui est retourné est utilisable par les composants (et sauvegardable)
   return {
     creatures,
     creaturesCount,
@@ -121,8 +135,8 @@ export const useBestiaryStore = defineStore("bestiary", () => {
 {
   // pinia-plugin-persistedstate : sauvegarde automatique dans localStorage
   persist: {
-    key: "bestiaire-v1",
-    pick: ["creatures"],
+    key: "bestiaire-v1", // nom dans le localStorage (v1 : changer de clé si le format change)
+    pick: ["creatures"], // seulement la donnée : les getters se recalculent
     // Données absentes ou d'une ancienne version : retour aux créatures de départ
     afterHydrate: ({ store }) => {
       if (!Array.isArray(store.creatures)) {

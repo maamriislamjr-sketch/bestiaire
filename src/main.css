@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-/* Polices et couleurs reprises du template */
+/* Polices et couleurs reprises du template.
+   Chaque variable crée des classes : --color-sang donne bg-sang, text-sang... */
 @theme {
   --font-title: "Creepster", cursive;
   --font-display: "Bebas Neue", sans-serif;
@@ -15,6 +16,8 @@
   --color-sang: #a31d1d;
   --color-ocre: #d9a441;
 }
+
+/* Décor repris tel quel du <style> du template */
 body {
   background: radial-gradient(
     ellipse at 50% -10%,

@@ -1,10 +1,13 @@
 <script setup>
+// Résumé des favoris : affiche les valeurs calculées par le store, sans rien calculer
 import { storeToRefs } from "pinia";
 import { useBestiaryStore } from "@/stores/bestiary";
 
 const store = useBestiaryStore();
+// Valeurs : storeToRefs pour garder le lien vivant avec le store
 const { favorites, favoritesCount, totalHp, totalAttack, averageAttack } =
   storeToRefs(store);
+// Action : déstructurée directement
 const { toggleFavorite } = store;
 </script>
 
@@ -21,6 +24,7 @@ const { toggleFavorite } = store;
     <h2 class="font-title text-3xl text-ocre">Mes favoris</h2>
     <hr class="my-4 border-papier/20" />
 
+    <!-- La liste s'il y a au moins un favori, sinon le message (v-else) -->
     <ul v-if="favoritesCount" class="space-y-3">
       <li
         v-for="creature in favorites"
@@ -35,6 +39,7 @@ const { toggleFavorite } = store;
             ♥ {{ creature.hp }} · ♠ {{ creature.attack }}
           </p>
         </div>
+        <!-- Même action que le bouton de la carte : retirer = rebasculer -->
         <button
           type="button"
           :aria-label="'Retirer ' + creature.name + ' des favoris'"
@@ -50,6 +55,7 @@ const { toggleFavorite } = store;
       Aucun favori pour l'instant. Qui oses-tu inviter à la séance ?
     </p>
 
+    <!-- Chiffres calculés dans le store ; moyenne avec une décimale (15.0) -->
     <dl class="mt-6 space-y-2 border-t-2 border-papier/20 pt-4">
       <div class="flex justify-between font-display text-xl tracking-widest">
         <dt>FAVORIS</dt>

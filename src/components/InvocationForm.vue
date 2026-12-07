@@ -1,9 +1,11 @@
 <script setup>
+// Formulaire d'invocation : saisie, vérification des règles du README, ajout au store
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { useBestiaryStore } from "@/stores/bestiary";
 
 const { add } = useBestiaryStore();
+// useRouter donne accès au routeur pour changer d'écran depuis le code
 const router = useRouter();
 
 // Valeurs saisies (locales au formulaire, pas dans le store)
@@ -17,15 +19,18 @@ const legend = ref("");
 // Messages d'erreur, un par champ (vide = pas d'erreur)
 const errors = ref({});
 
+// Vérifie chaque règle et écrit un message pour chaque champ invalide.
+// Renvoie true si tout est valide.
 function validate() {
-  errors.value = {};
-  const cleanName = name.value.trim();
+  errors.value = {}; // on repart de zéro à chaque essai
+  const cleanName = name.value.trim(); // trim : un nom fait d'espaces est refusé
 
   if (cleanName === "") {
     errors.value.name = "Le nom est obligatoire.";
   } else if (cleanName.length < 2 || cleanName.length > 30) {
     errors.value.name = "Le nom doit contenir entre 2 et 30 caractères.";
   }
+  // Un champ nombre vide vaut "" : on le refuse avant de comparer
   if (hp.value === "" || hp.value < 1 || hp.value > 200) {
     errors.value.hp = "Entre 1 et 200.";
   }
@@ -49,9 +54,11 @@ function validate() {
   );
 }
 
+// Appelée à l'envoi du formulaire
 function invoke() {
-  if (!validate()) return;
+  if (!validate()) return; // formulaire invalide : rien n'entre dans le store
 
+  // Le store donne l'id et isFavorite : le formulaire n'envoie que la saisie
   add({
     name: name.value.trim(),
     type: type.value,
@@ -67,6 +74,7 @@ function invoke() {
 </script>
 
 <template>
+  <!-- .prevent empêche l'envoi classique, qui rechargerait la page -->
   <form
     @submit.prevent="invoke"
     class="paper relative space-y-6 border-[6px] border-double border-encre p-7 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)]"
@@ -77,6 +85,8 @@ function invoke() {
     >
 
     <div>
+      <!-- Chaque champ est relié à sa valeur par v-model.
+           Son message d'erreur ne s'affiche que s'il existe (v-if). -->
       <label for="nom" class="block font-display text-xl tracking-widest"
         >Nom</label
       >
@@ -96,6 +106,7 @@ function invoke() {
       <label for="type" class="block font-display text-xl tracking-widest"
         >Type</label
       >
+      <!-- Liste fermée : seuls les 5 types du README sont possibles -->
       <select
         id="type"
         v-model="type"

@@ -1,0 +1,982 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+public/
+  favicon.ico
+src/
+  components/
+    AppFooter.vue
+    AppHeader.vue
+    CreatureCard.vue
+    CreaturesList.vue
+    FavoritesAside.vue
+    InvocationForm.vue
+  router/
+    index.js
+  stores/
+    bestiary.js
+  views/
+    BestiaryView.vue
+    InvocationView.vue
+  App.vue
+  main.css
+  main.js
+.gitignore
+index.html
+jsconfig.json
+package.json
+README.md
+vite.config.js
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="src/components/AppFooter.vue">
+<script setup></script>
+
+<template>
+  <footer
+    class="mt-20 border-t-4 border-double border-papier/50 bg-abysse/70 py-8 text-center"
+  >
+    <p class="font-title text-3xl text-ocre">— Fin ? —</p>
+    <p class="mt-2 font-display text-lg tracking-widest text-papier/60">
+      EAFC Charlemagne · Défi Framework côté client
+    </p>
+  </footer>
+</template>
+</file>
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.DS_Store
+dist
+dist-ssr
+coverage
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+*.tsbuildinfo
+
+.eslintcache
+
+# Cypress
+/cypress/videos/
+/cypress/screenshots/
+
+# Vitest
+__screenshots__/
+
+# Vite
+*.timestamp-*-*.mjs
+</file>
+
+<file path="jsconfig.json">
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}
+</file>
+
+<file path="README.md">
+# bestiaire
+
+This template should help get you started developing with Vue 3 in Vite.
+
+## Recommended IDE Setup
+
+[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+
+## Recommended Browser Setup
+
+- Chromium-based browsers (Chrome, Edge, Brave, etc.):
+  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
+  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
+- Firefox:
+  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
+  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+
+## Customize configuration
+
+See [Vite Configuration Reference](https://vite.dev/config/).
+
+## Project Setup
+
+```sh
+npm install
+```
+
+### Compile and Hot-Reload for Development
+
+```sh
+npm run dev
+```
+
+### Compile and Minify for Production
+
+```sh
+npm run build
+```
+</file>
+
+<file path="src/components/AppHeader.vue">
+<script setup></script>
+
+<template>
+  <header class="border-b-4 border-double border-papier/50 bg-abysse/70">
+    <div
+      class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5"
+    >
+      <router-link :to="{ name: 'bestiary' }" class="block">
+        <span class="block font-display text-sm tracking-[0.4em] text-algue"
+          >UNE SÉANCE DE MINUIT</span
+        >
+        <span
+          class="poster-title block font-title text-4xl text-ocre sm:text-5xl"
+          >Le Bestiaire du Lac Noir</span
+        >
+      </router-link>
+      <nav class="flex gap-3 font-display text-xl tracking-widest">
+        <router-link
+          :to="{ name: 'bestiary' }"
+          class="border-2 border-papier/70 px-4 py-1 hover:border-ocre hover:text-ocre"
+          >Bestiaire</router-link
+        >
+        <router-link
+          :to="{ name: 'invocation' }"
+          class="border-2 border-papier/70 px-4 py-1 hover:border-ocre hover:text-ocre"
+          >Invoquer</router-link
+        >
+      </nav>
+    </div>
+  </header>
+</template>
+</file>
+
+<file path="src/components/CreaturesList.vue">
+<script setup>
+import CreatureCard from "./CreatureCard.vue";
+import { storeToRefs } from "pinia";
+import { useBestiaryStore } from "@/stores/bestiary";
+
+const { creatures, creaturesCount } = storeToRefs(useBestiaryStore());
+</script>
+
+<template>
+  <div class="lg:col-span-2">
+    <div class="mb-8 flex items-end justify-between">
+      <h1 class="poster-title font-title text-4xl text-ocre">Bestiaire</h1>
+      <p class="font-display text-xl tracking-widest text-algue">
+        {{ creaturesCount }}
+        {{ creaturesCount > 1 ? "créatures" : "créature" }} à l'affiche
+      </p>
+    </div>
+
+    <div class="grid gap-8 sm:grid-cols-2">
+      <creature-card
+        v-for="creature in creatures"
+        :key="creature.id"
+        :creature="creature"
+      />
+    </div>
+  </div>
+</template>
+</file>
+
+<file path="src/components/FavoritesAside.vue">
+<script setup>
+import { storeToRefs } from "pinia";
+import { useBestiaryStore } from "@/stores/bestiary";
+
+const store = useBestiaryStore();
+const { favorites, favoritesCount, totalHp, totalAttack, averageAttack } =
+  storeToRefs(store);
+const { toggleFavorite } = store;
+</script>
+
+<template>
+  <aside
+    class="relative h-fit border-y-4 border-abysse bg-abysse/80 px-9 py-5 lg:sticky lg:top-6"
+  >
+    <div class="film absolute inset-y-0 left-0 w-6" aria-hidden="true"></div>
+    <div class="film absolute inset-y-0 right-0 w-6" aria-hidden="true"></div>
+
+    <p class="font-display text-sm tracking-[0.4em] text-algue">
+      SÉANCE DE MINUIT
+    </p>
+    <h2 class="font-title text-3xl text-ocre">Mes favoris</h2>
+    <hr class="my-4 border-papier/20" />
+
+    <ul v-if="favoritesCount" class="space-y-3">
+      <li
+        v-for="creature in favorites"
+        :key="creature.id"
+        class="flex items-center justify-between gap-2"
+      >
+        <div>
+          <p class="font-display text-xl leading-5 text-ocre">
+            {{ creature.name }}
+          </p>
+          <p class="text-base text-papier/70">
+            ♥ {{ creature.hp }} · ♠ {{ creature.attack }}
+          </p>
+        </div>
+        <button
+          type="button"
+          :aria-label="'Retirer ' + creature.name + ' des favoris'"
+          class="border border-papier/40 px-2 text-papier/70 hover:border-sang hover:text-sang"
+          @click="toggleFavorite(creature.id)"
+        >
+          ✕
+        </button>
+      </li>
+    </ul>
+
+    <p v-else class="text-papier/70">
+      Aucun favori pour l'instant. Qui oses-tu inviter à la séance ?
+    </p>
+
+    <dl class="mt-6 space-y-2 border-t-2 border-papier/20 pt-4">
+      <div class="flex justify-between font-display text-xl tracking-widest">
+        <dt>FAVORIS</dt>
+        <dd class="text-ocre">{{ favoritesCount }}</dd>
+      </div>
+      <div class="flex justify-between font-display text-xl tracking-widest">
+        <dt>PV TOTAUX</dt>
+        <dd class="text-ocre">{{ totalHp }}</dd>
+      </div>
+      <div class="flex justify-between font-display text-xl tracking-widest">
+        <dt>ATTAQUE TOTALE</dt>
+        <dd class="text-ocre">{{ totalAttack }}</dd>
+      </div>
+      <div class="flex justify-between font-display text-xl tracking-widest">
+        <dt>ATTAQUE MOYENNE</dt>
+        <dd class="text-ocre">{{ averageAttack.toFixed(1) }}</dd>
+      </div>
+    </dl>
+  </aside>
+</template>
+</file>
+
+<file path="src/views/BestiaryView.vue">
+<script setup>
+import CreaturesList from "@/components/CreaturesList.vue";
+import FavoritesAside from "@/components/FavoritesAside.vue";
+</script>
+
+<template>
+  <section class="grid gap-10 lg:grid-cols-3">
+    <creatures-list />
+    <favorites-aside />
+  </section>
+</template>
+</file>
+
+<file path="src/views/InvocationView.vue">
+<script setup>
+import InvocationForm from "@/components/InvocationForm.vue";
+</script>
+
+<template>
+  <section class="mx-auto max-w-xl">
+    <h1 class="poster-title mb-8 font-title text-4xl text-ocre">
+      Invoquer une créature
+    </h1>
+
+    <invocation-form />
+  </section>
+</template>
+</file>
+
+<file path="src/main.css">
+@import "tailwindcss";
+
+/* Polices et couleurs reprises du template */
+@theme {
+  --font-title: "Creepster", cursive;
+  --font-display: "Bebas Neue", sans-serif;
+  --font-type: "Special Elite", monospace;
+
+  --color-abysse: #050b0a;
+  --color-lac: #0d1f1c;
+  --color-marais: #1f4a42;
+  --color-algue: #6f9a5f;
+  --color-papier: #e8dcb8;
+  --color-encre: #2a1c10;
+  --color-sang: #a31d1d;
+  --color-ocre: #d9a441;
+}
+body {
+  background: radial-gradient(
+    ellipse at 50% -10%,
+    #1f4a42 0%,
+    #0d1f1c 45%,
+    #050b0a 100%
+  );
+  background-attachment: fixed;
+}
+/* Grain de pellicule */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+}
+/* Vignettage de l'écran de cinéma */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.65) 100%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes flicker {
+    0%,
+    100% {
+      opacity: 0.22;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+  body::before {
+    animation: flicker 5s ease-in-out infinite;
+  }
+}
+/* Papier jauni */
+.paper {
+  background-color: #e8dcb8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .5 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+}
+/* Bords de pellicule */
+.film {
+  background-color: #14120f;
+  background-image: radial-gradient(
+    circle,
+    rgba(232, 220, 184, 0.75) 4px,
+    transparent 5px
+  );
+  background-size: 20px 24px;
+  background-position: center;
+}
+.poster-title {
+  text-shadow: 3px 3px 0 #a31d1d;
+}
+/* Lien de la page actuelle (classe ajoutée par Vue Router) */
+nav .router-link-exact-active {
+  @apply border-ocre bg-ocre text-encre;
+}
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Le Bestiaire du Lac Noir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Creepster&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen font-type text-lg text-papier">
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+</file>
+
+<file path="vite.config.js">
+import { fileURLToPath, URL } from "node:url";
+
+import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
+import vueDevTools from "vite-plugin-vue-devtools";
+import tailwindcss from "@tailwindcss/vite";
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [vue(), tailwindcss(), vueDevTools()],
+  resolve: {
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
+  },
+});
+</file>
+
+<file path="src/components/CreatureCard.vue">
+<script setup>
+import { useBestiaryStore } from "@/stores/bestiary";
+
+defineProps({
+  creature: Object,
+});
+
+// Les actions se déstructurent directement (pas besoin de storeToRefs)
+const { toggleFavorite, remove } = useBestiaryStore();
+</script>
+
+<template>
+  <article
+    class="paper border-[6px] border-double border-encre p-4 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)] transition hover:-translate-y-1 hover:rotate-0"
+    :class="creature.id % 2 === 0 ? 'rotate-1' : '-rotate-1'"
+  >
+    <header class="flex items-start justify-between gap-2">
+      <div>
+        <p class="font-display text-sm tracking-widest text-encre/60">
+          N° {{ creature.id < 10 ? "0" + creature.id : creature.id }}
+        </p>
+        <h3 class="font-display text-3xl leading-none text-sang">
+          {{ creature.name }}
+        </h3>
+      </div>
+      <span
+        class="rotate-6 border-2 border-sang px-2 py-0.5 font-display text-base uppercase tracking-widest text-sang"
+        >{{ creature.type }}</span
+      >
+    </header>
+    <p
+      v-if="creature.legend"
+      class="my-3 border-y border-encre/30 py-2 text-base italic"
+    >
+      « {{ creature.legend }} »
+    </p>
+    <dl class="grid grid-cols-3 gap-2 text-center">
+      <div class="border-2 border-encre p-1">
+        <dt class="font-display text-sm tracking-widest">♥ PV</dt>
+        <dd class="font-display text-3xl leading-none">{{ creature.hp }}</dd>
+      </div>
+      <div class="border-2 border-encre p-1">
+        <dt class="font-display text-sm tracking-widest">♠ Attaque</dt>
+        <dd class="font-display text-3xl leading-none">
+          {{ creature.attack }}
+        </dd>
+      </div>
+      <div class="border-2 border-encre p-1">
+        <dt class="font-display text-sm tracking-widest">♦ Défense</dt>
+        <dd class="font-display text-3xl leading-none">
+          {{ creature.defense }}
+        </dd>
+      </div>
+    </dl>
+    <div class="mt-4 flex gap-2">
+      <button
+        type="button"
+        class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest"
+        :class="
+          creature.isFavorite
+            ? 'bg-sang text-papier'
+            : 'text-sang hover:bg-sang hover:text-papier'
+        "
+        @click="toggleFavorite(creature.id)"
+      >
+        {{ creature.isFavorite ? "♥ En favori" : "♡ Ajouter aux favoris" }}
+      </button>
+      <button
+        type="button"
+        :aria-label="'Bannir ' + creature.name"
+        @click="remove(creature.id)"
+        class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang"
+      >
+        ✕ Bannir
+      </button>
+    </div>
+  </article>
+</template>
+</file>
+
+<file path="src/App.vue">
+<script setup>
+import AppHeader from "@/components/AppHeader.vue";
+import AppFooter from "@/components/AppFooter.vue";
+</script>
+
+<template>
+  <app-header />
+
+  <main class="mx-auto max-w-6xl px-4 py-10">
+    <router-view />
+  </main>
+
+  <app-footer />
+</template>
+</file>
+
+<file path="src/main.js">
+import "./main.css";
+import { createApp } from "vue";
+import { createPinia } from "pinia";
+import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
+
+import App from "./App.vue";
+import router from "./router";
+
+const app = createApp(App);
+
+const pinia = createPinia();
+pinia.use(piniaPluginPersistedstate);
+
+app.use(pinia);
+app.use(router);
+
+app.mount("#app");
+</file>
+
+<file path="package.json">
+{
+  "name": "bestiaire",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "pinia": "^4.0.3",
+    "pinia-plugin-persistedstate": "^4.7.1",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.42",
+    "vue-router": "^5.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.8",
+    "vite": "^8.2.2",
+    "vite-plugin-vue-devtools": "^8.2.1"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
+  }
+}
+</file>
+
+<file path="src/components/InvocationForm.vue">
+<script setup>
+import { ref } from "vue";
+import { useRouter } from "vue-router";
+import { useBestiaryStore } from "@/stores/bestiary";
+
+const { add } = useBestiaryStore();
+const router = useRouter();
+
+// Valeurs saisies (locales au formulaire, pas dans le store)
+const name = ref("");
+const type = ref("Lac");
+const hp = ref("");
+const attack = ref("");
+const defense = ref("");
+const legend = ref("");
+
+// Messages d'erreur, un par champ (vide = pas d'erreur)
+const errors = ref({});
+
+function validate() {
+  errors.value = {};
+  const cleanName = name.value.trim();
+
+  if (cleanName === "") {
+    errors.value.name = "Le nom est obligatoire.";
+  } else if (cleanName.length < 2 || cleanName.length > 30) {
+    errors.value.name = "Le nom doit contenir entre 2 et 30 caractères.";
+  }
+  if (hp.value === "" || hp.value < 1 || hp.value > 200) {
+    errors.value.hp = "Entre 1 et 200.";
+  }
+  if (attack.value === "" || attack.value < 0 || attack.value > 50) {
+    errors.value.attack = "Entre 0 et 50.";
+  }
+  if (defense.value === "" || defense.value < 0 || defense.value > 50) {
+    errors.value.defense = "Entre 0 et 50.";
+  }
+  if (legend.value.length > 80) {
+    errors.value.legend = "80 caractères maximum.";
+  }
+
+  // Valide seulement si aucun message n'a été écrit
+  return (
+    !errors.value.name &&
+    !errors.value.hp &&
+    !errors.value.attack &&
+    !errors.value.defense &&
+    !errors.value.legend
+  );
+}
+
+function invoke() {
+  if (!validate()) return;
+
+  add({
+    name: name.value.trim(),
+    type: type.value,
+    hp: hp.value,
+    attack: attack.value,
+    defense: defense.value,
+    legend: legend.value.trim(),
+  });
+
+  // Retour automatique à l'écran 1
+  router.push({ name: "bestiary" });
+}
+</script>
+
+<template>
+  <form
+    @submit.prevent="invoke"
+    class="paper relative space-y-6 border-[6px] border-double border-encre p-7 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)]"
+  >
+    <span
+      class="absolute -top-5 right-4 rotate-6 border-4 border-sang bg-papier px-3 py-1 font-display text-xl tracking-widest text-sang"
+      >DOSSIER CONFIDENTIEL</span
+    >
+
+    <div>
+      <label for="nom" class="block font-display text-xl tracking-widest"
+        >Nom</label
+      >
+      <input
+        id="nom"
+        v-model="name"
+        type="text"
+        placeholder="Ex. : L'Ombre du ponton"
+        class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
+      />
+      <p class="mt-1 text-base text-sang" v-if="errors.name">
+        ⚠ {{ errors.name }}
+      </p>
+    </div>
+
+    <div>
+      <label for="type" class="block font-display text-xl tracking-widest"
+        >Type</label
+      >
+      <select
+        id="type"
+        v-model="type"
+        class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
+      >
+        <option>Lac</option>
+        <option>Marais</option>
+        <option>Spectre</option>
+        <option>Bête</option>
+        <option>Savant</option>
+      </select>
+    </div>
+
+    <div class="grid grid-cols-3 gap-4">
+      <div>
+        <label for="pv" class="block font-display text-xl tracking-widest"
+          >♥ PV</label
+        >
+        <input
+          id="pv"
+          type="number"
+          v-model="hp"
+          class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
+        />
+        <p v-if="errors.hp" class="mt-1 text-base text-sang">
+          ⚠ {{ errors.hp }}
+        </p>
+      </div>
+      <div>
+        <label for="atk" class="block font-display text-xl tracking-widest"
+          >♠ Attaque</label
+        >
+        <input
+          id="atk"
+          type="number"
+          v-model="attack"
+          class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
+        />
+        <p v-if="errors.attack" class="mt-1 text-base text-sang">
+          ⚠ {{ errors.attack }}
+        </p>
+      </div>
+      <div>
+        <label for="def" class="block font-display text-xl tracking-widest"
+          >♦ Défense</label
+        >
+        <input
+          id="def"
+          type="number"
+          v-model="defense"
+          class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
+        />
+        <p v-if="errors.defense" class="mt-1 text-base text-sang">
+          ⚠ {{ errors.defense }}
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <label for="legende" class="block font-display text-xl tracking-widest"
+        >Légende (facultatif)</label
+      >
+      <textarea
+        id="legende"
+        v-model="legend"
+        rows="3"
+        placeholder="Une phrase qui fait frissonner…"
+        class="w-full border-2 border-encre/40 bg-transparent px-2 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
+      ></textarea>
+      <p v-if="errors.legend" class="mt-1 text-base text-sang">
+        ⚠ {{ errors.legend }}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-5">
+      <button
+        type="submit"
+        class="border-2 border-sang bg-sang px-5 py-2 font-display text-2xl tracking-widest text-papier hover:brightness-110"
+      >
+        ☠ Invoquer
+      </button>
+      <router-link
+        :to="{ name: 'bestiary' }"
+        class="text-encre/70 hover:text-sang"
+        >← Retour au bestiaire</router-link
+      >
+    </div>
+  </form>
+</template>
+</file>
+
+<file path="src/router/index.js">
+import { createRouter, createWebHashHistory } from "vue-router";
+
+const routes = [
+  {
+    path: "/",
+    name: "bestiary",
+    // Chargement à la demande : la vue a son propre fichier après le build
+    component: () => import("@/views/BestiaryView.vue"),
+  },
+  {
+    path: "/invoquer",
+    name: "invocation",
+    component: () => import("@/views/InvocationView.vue"),
+  },
+];
+
+const router = createRouter({
+  history: createWebHashHistory(),
+  routes,
+});
+
+export default router;
+</file>
+
+<file path="src/stores/bestiary.js">
+import { defineStore } from "pinia";
+import { ref, computed } from "vue";
+
+const DEFAULT_CREATURES = [
+  {
+    id: 1,
+    name: "La Chose des roseaux",
+    type: "Marais",
+    hp: 40,
+    attack: 12,
+    defense: 6,
+    legend: "Ça bruisse dans les roseaux. Et ce n'est pas le vent.",
+    isFavorite: false,
+  },
+  {
+    id: 2,
+    name: "Le Veilleur du phare",
+    type: "Spectre",
+    hp: 55,
+    attack: 18,
+    defense: 4,
+    legend: "Son faisceau balaie le lac. Il cherche quelqu'un.",
+    isFavorite: false,
+  },
+  {
+    id: 3,
+    name: "L'Écailleux du lac noir",
+    type: "Lac",
+    hp: 80,
+    attack: 25,
+    defense: 15,
+    legend: "Venue des profondeurs, elle n'a jamais pardonné aux baigneurs.",
+    isFavorite: false,
+  },
+  {
+    id: 4,
+    name: "La Momie du grenier",
+    type: "Spectre",
+    hp: 35,
+    attack: 15,
+    defense: 20,
+    legend: "Enroulée de bandelettes, elle attend dans la poussière.",
+    isFavorite: false,
+  },
+  {
+    id: 5,
+    name: "Le Loup-garou du brouillard",
+    type: "Bête",
+    hp: 120,
+    attack: 22,
+    defense: 18,
+    legend: "On l'entend hurler quand la brume monte du marais.",
+    isFavorite: false,
+  },
+  {
+    id: 6,
+    name: "Le Savant maudit",
+    type: "Savant",
+    hp: 70,
+    attack: 30,
+    defense: 10,
+    legend: "Il voulait réveiller les morts. Il a réveillé pire.",
+    isFavorite: false,
+  },
+];
+
+export const useBestiaryStore = defineStore("bestiary", () => {
+  // ---- State ----
+  const creatures = ref(structuredClone(DEFAULT_CREATURES));
+
+  // ---- Getters ----
+  const creaturesCount = computed(() => creatures.value.length);
+  const favorites = computed(() => creatures.value.filter((c) => c.isFavorite));
+
+  const favoritesCount = computed(() => favorites.value.length);
+
+  const totalHp = computed(() =>
+    favorites.value.reduce((sum, c) => sum + c.hp, 0),
+  );
+
+  const totalAttack = computed(() =>
+    favorites.value.reduce((sum, c) => sum + c.attack, 0),
+  );
+
+  // 0 s'il n'y a aucun favori, pour éviter une division par zéro (NaN)
+  const averageAttack = computed(() =>
+    favoritesCount.value ? totalAttack.value / favoritesCount.value : 0,
+  );
+  // ---- Actions ----
+  const findById = (id) => creatures.value.find((c) => c.id === id);
+
+  function toggleFavorite(id) {
+    const creature = findById(id);
+    if (creature) creature.isFavorite = !creature.isFavorite;
+  }
+
+  function remove(id) {
+    creatures.value = creatures.value.filter((c) => c.id !== id);
+  }
+
+  // Nouvel id = plus grand id existant + 1 (jamais de doublon)
+  function add(creature) {
+    const nextId =
+      creatures.value.reduce((max, c) => Math.max(max, c.id), 0) + 1;
+    creatures.value.push({ ...creature, id: nextId, isFavorite: false });
+  }
+
+  return {
+    creatures,
+    creaturesCount,
+    favorites,
+    favoritesCount,
+    totalHp,
+    totalAttack,
+    averageAttack,
+    toggleFavorite,
+    remove,
+    add,
+  };
+},
+{
+  // pinia-plugin-persistedstate : sauvegarde automatique dans localStorage
+  persist: {
+    key: "bestiaire-v1",
+    pick: ["creatures"],
+    // Données absentes ou d'une ancienne version : retour aux créatures de départ
+    afterHydrate: ({ store }) => {
+      if (!Array.isArray(store.creatures)) {
+        store.creatures = structuredClone(DEFAULT_CREATURES);
+      }
+    },
+  },
+});
+</file>
+
+</files>

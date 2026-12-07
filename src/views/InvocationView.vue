@@ -1,4 +1,6 @@
 <script setup>
+// Vue de la route "/invoquer" (écran 2) : mise en page seulement.
+// La saisie et la validation sont dans InvocationForm.
 import InvocationForm from "@/components/InvocationForm.vue";
 </script>
 

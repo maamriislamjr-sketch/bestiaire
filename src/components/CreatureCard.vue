@@ -1,21 +1,26 @@
 <script setup>
+// Carte d'une créature : l'affiche et propose favori / bannir
 import { useBestiaryStore } from "@/stores/bestiary";
 
+// La seule donnée reçue : la créature. La carte la lit mais ne la modifie jamais.
 defineProps({
   creature: Object,
 });
 
-// Les actions se déstructurent directement (pas besoin de storeToRefs)
+// Les actions se déstructurent directement (pas besoin de storeToRefs) :
+// les gestes passent par le store, aucun événement ne remonte vers le parent
 const { toggleFavorite, remove } = useBestiaryStore();
 </script>
 
 <template>
+  <!-- Une carte sur deux penche de l'autre côté (id pair / impair), comme le template -->
   <article
     class="paper border-[6px] border-double border-encre p-4 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)] transition hover:-translate-y-1 hover:rotate-0"
     :class="creature.id % 2 === 0 ? 'rotate-1' : '-rotate-1'"
   >
     <header class="flex items-start justify-between gap-2">
       <div>
+        <!-- Numéro sur deux chiffres : 1 devient 01 -->
         <p class="font-display text-sm tracking-widest text-encre/60">
           N° {{ creature.id < 10 ? "0" + creature.id : creature.id }}
         </p>
@@ -28,6 +33,7 @@ const { toggleFavorite, remove } = useBestiaryStore();
         >{{ creature.type }}</span
       >
     </header>
+    <!-- La légende est facultative : pas de ligne vide si elle manque -->
     <p
       v-if="creature.legend"
       class="my-3 border-y border-encre/30 py-2 text-base italic"
@@ -53,6 +59,7 @@ const { toggleFavorite, remove } = useBestiaryStore();
       </div>
     </dl>
     <div class="mt-4 flex gap-2">
+      <!-- Favori : les classes fixes dans class, celles qui changent dans :class -->
       <button
         type="button"
         class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest"
@@ -65,6 +72,7 @@ const { toggleFavorite, remove } = useBestiaryStore();
       >
         {{ creature.isFavorite ? "♥ En favori" : "♡ Ajouter aux favoris" }}
       </button>
+      <!-- Bannir : aria-label nomme la créature pour les lecteurs d'écran -->
       <button
         type="button"
         :aria-label="'Bannir ' + creature.name"
