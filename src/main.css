@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Le repomix contient une copie du code : Tailwind ne doit pas y chercher de classes */
+@source not "../repomix-output.xml";
+
 /* Polices et couleurs reprises du template.
    Chaque variable crée des classes : --color-sang donne bg-sang, text-sang... */
 @theme {
