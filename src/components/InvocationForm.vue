@@ -9,15 +9,44 @@ const attack = ref("");
 const defense = ref("");
 const legend = ref("");
 
-function invoke() {
-  console.log(
-    name.value,
-    type.value,
-    hp.value,
-    attack.value,
-    defense.value,
-    legend.value,
+// Messages d'erreur, un par champ (vide = pas d'erreur)
+const errors = ref({});
+
+function validate() {
+  errors.value = {};
+  const cleanName = name.value.trim();
+
+  if (cleanName === "") {
+    errors.value.name = "Le nom est obligatoire.";
+  } else if (cleanName.length < 2 || cleanName.length > 30) {
+    errors.value.name = "Le nom doit contenir entre 2 et 30 caractères.";
+  }
+  if (hp.value === "" || hp.value < 1 || hp.value > 200) {
+    errors.value.hp = "Entre 1 et 200.";
+  }
+  if (attack.value === "" || attack.value < 0 || attack.value > 50) {
+    errors.value.attack = "Entre 0 et 50.";
+  }
+  if (defense.value === "" || defense.value < 0 || defense.value > 50) {
+    errors.value.defense = "Entre 0 et 50.";
+  }
+  if (legend.value.length > 80) {
+    errors.value.legend = "80 caractères maximum.";
+  }
+
+  // Valide seulement si aucun message n'a été écrit
+  return (
+    !errors.value.name &&
+    !errors.value.hp &&
+    !errors.value.attack &&
+    !errors.value.defense &&
+    !errors.value.legend
   );
+}
+
+function invoke() {
+  if (!validate()) return;
+  console.log("Formulaire valide");
 }
 </script>
 
@@ -42,7 +71,9 @@ function invoke() {
         placeholder="Ex. : L'Ombre du ponton"
         class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
       />
-      <p class="mt-1 text-base text-sang">⚠ Le nom est obligatoire.</p>
+      <p class="mt-1 text-base text-sang" v-if="errors.name">
+        ⚠ {{ errors.name }}
+      </p>
     </div>
 
     <div>
@@ -73,6 +104,9 @@ function invoke() {
           v-model="hp"
           class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
         />
+        <p v-if="errors.hp" class="mt-1 text-base text-sang">
+          ⚠ {{ errors.hp }}
+        </p>
       </div>
       <div>
         <label for="atk" class="block font-display text-xl tracking-widest"
@@ -84,6 +118,9 @@ function invoke() {
           v-model="attack"
           class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
         />
+        <p v-if="errors.attack" class="mt-1 text-base text-sang">
+          ⚠ {{ errors.attack }}
+        </p>
       </div>
       <div>
         <label for="def" class="block font-display text-xl tracking-widest"
@@ -95,6 +132,9 @@ function invoke() {
           v-model="defense"
           class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
         />
+        <p v-if="errors.defense" class="mt-1 text-base text-sang">
+          ⚠ {{ errors.defense }}
+        </p>
       </div>
     </div>
 
@@ -109,6 +149,9 @@ function invoke() {
         placeholder="Une phrase qui fait frissonner…"
         class="w-full border-2 border-encre/40 bg-transparent px-2 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
       ></textarea>
+      <p v-if="errors.legend" class="mt-1 text-base text-sang">
+        ⚠ {{ errors.legend }}
+      </p>
     </div>
 
     <div class="flex flex-wrap items-center gap-5">
