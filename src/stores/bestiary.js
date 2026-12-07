@@ -70,7 +70,6 @@ export const useBestiaryStore = defineStore("bestiary", () => {
 
   // ---- Getters ----
   const creaturesCount = computed(() => creatures.value.length);
-
   // ---- Actions ----
   const findById = (id) => creatures.value.find((c) => c.id === id);
 
@@ -79,5 +78,9 @@ export const useBestiaryStore = defineStore("bestiary", () => {
     if (creature) creature.isFavorite = !creature.isFavorite;
   }
 
-  return { creatures, creaturesCount, toggleFavorite };
+  function remove(id) {
+    creatures.value = creatures.value.filter((c) => c.id !== id);
+  }
+
+  return { creatures, creaturesCount, toggleFavorite, remove };
 });
