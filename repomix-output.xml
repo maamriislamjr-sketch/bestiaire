@@ -124,11 +124,47 @@ __screenshots__/
 }
 </file>
 
+<file path="src/components/AppFooter.vue">
+<script setup>
+// Pied de page commun aux deux écrans (contenu fixe, aucune logique)
+</script>
+
+<template>
+  <footer
+    class="mt-20 border-t-4 border-double border-papier/50 bg-abysse/70 py-8 text-center"
+  >
+    <p class="font-title text-3xl text-ocre">— Fin ? —</p>
+    <p class="mt-2 font-display text-lg tracking-widest text-papier/60">
+      EAFC Charlemagne · Défi Framework côté client
+    </p>
+  </footer>
+</template>
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Le Bestiaire du Lac Noir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Creepster&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen font-type text-lg text-papier">
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+</file>
+
 <file path="README.md">
 # Le Bestiaire du Lac Noir
-
-Application Vue 3 réalisée pour l'évaluation de l'UE « Framework côté client » (EAFC Charlemagne).
-On y consulte des créatures, on choisit ses favoris, on en bannit et on en invoque de nouvelles.
 
 - **Application en ligne :** https://bestiare.netlify.app/
 - **Dépôt :** https://github.com/maamriislamjr-sketch/bestiaire
@@ -188,45 +224,6 @@ src/
 - **Mode hash** : le serveur reçoit toujours `index.html`, donc un rechargement sur l'écran 2 fonctionne sur Netlify.
 - **Chargement à la demande** : chaque vue a son propre fichier après le build. Le formulaire n'est téléchargé qu'à la première visite de l'écran 2.
 - **Sauvegarde avec le plugin de Pinia** (clé `bestiaire-v1`) : seule la liste des créatures est sauvegardée. Si la sauvegarde est vide ou invalide, l'application repart des créatures de départ.
-</file>
-
-<file path="src/components/AppFooter.vue">
-<script setup>
-// Pied de page commun aux deux écrans (contenu fixe, aucune logique)
-</script>
-
-<template>
-  <footer
-    class="mt-20 border-t-4 border-double border-papier/50 bg-abysse/70 py-8 text-center"
-  >
-    <p class="font-title text-3xl text-ocre">— Fin ? —</p>
-    <p class="mt-2 font-display text-lg tracking-widest text-papier/60">
-      EAFC Charlemagne · Défi Framework côté client
-    </p>
-  </footer>
-</template>
-</file>
-
-<file path="index.html">
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Le Bestiaire du Lac Noir</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Creepster&family=Special+Elite&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="min-h-screen font-type text-lg text-papier">
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
-</html>
 </file>
 
 <file path="src/components/AppHeader.vue">
@@ -421,102 +418,6 @@ import InvocationForm from "@/components/InvocationForm.vue";
 </template>
 </file>
 
-<file path="src/main.css">
-@import "tailwindcss";
-
-/* Le repomix contient une copie du code : Tailwind ne doit pas y chercher de classes */
-@source not "../repomix-output.xml";
-
-/* Polices et couleurs reprises du template.
-   Chaque variable crée des classes : --color-sang donne bg-sang, text-sang... */
-@theme {
-  --font-title: "Creepster", cursive;
-  --font-display: "Bebas Neue", sans-serif;
-  --font-type: "Special Elite", monospace;
-
-  --color-abysse: #050b0a;
-  --color-lac: #0d1f1c;
-  --color-marais: #1f4a42;
-  --color-algue: #6f9a5f;
-  --color-papier: #e8dcb8;
-  --color-encre: #2a1c10;
-  --color-sang: #a31d1d;
-  --color-ocre: #d9a441;
-}
-
-/* Décor repris tel quel du <style> du template */
-body {
-  background: radial-gradient(
-    ellipse at 50% -10%,
-    #1f4a42 0%,
-    #0d1f1c 45%,
-    #050b0a 100%
-  );
-  background-attachment: fixed;
-}
-/* Grain de pellicule */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  opacity: 0.22;
-  mix-blend-mode: screen;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
-}
-/* Vignettage de l'écran de cinéma */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 51;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 55%,
-    rgba(0, 0, 0, 0.65) 100%
-  );
-}
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes flicker {
-    0%,
-    100% {
-      opacity: 0.22;
-    }
-    50% {
-      opacity: 0.3;
-    }
-  }
-  body::before {
-    animation: flicker 5s ease-in-out infinite;
-  }
-}
-/* Papier jauni */
-.paper {
-  background-color: #e8dcb8;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .5 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
-}
-/* Bords de pellicule */
-.film {
-  background-color: #14120f;
-  background-image: radial-gradient(
-    circle,
-    rgba(232, 220, 184, 0.75) 4px,
-    transparent 5px
-  );
-  background-size: 20px 24px;
-  background-position: center;
-}
-.poster-title {
-  text-shadow: 3px 3px 0 #a31d1d;
-}
-/* Lien de la page actuelle (classe ajoutée par Vue Router) */
-nav .router-link-exact-active {
-  @apply border-ocre bg-ocre text-encre;
-}
-</file>
-
 <file path="package.json">
 {
   "name": "bestiaire",
@@ -676,6 +577,102 @@ import AppFooter from "@/components/AppFooter.vue";
 
   <app-footer />
 </template>
+</file>
+
+<file path="src/main.css">
+@import "tailwindcss";
+
+/* Le repomix contient une copie du code : Tailwind ne doit pas y chercher de classes */
+@source not "../repomix-output.xml";
+
+/* Polices et couleurs reprises du template.
+   Chaque variable crée des classes : --color-sang donne bg-sang, text-sang... */
+@theme {
+  --font-title: "Creepster", cursive;
+  --font-display: "Bebas Neue", sans-serif;
+  --font-type: "Special Elite", monospace;
+
+  --color-abysse: #050b0a;
+  --color-lac: #0d1f1c;
+  --color-marais: #1f4a42;
+  --color-algue: #6f9a5f;
+  --color-papier: #e8dcb8;
+  --color-encre: #2a1c10;
+  --color-sang: #a31d1d;
+  --color-ocre: #d9a441;
+}
+
+/* Décor repris tel quel du <style> du template */
+body {
+  background: radial-gradient(
+    ellipse at 50% -10%,
+    #1f4a42 0%,
+    #0d1f1c 45%,
+    #050b0a 100%
+  );
+  background-attachment: fixed;
+}
+/* Grain de pellicule */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+}
+/* Vignettage de l'écran de cinéma */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.65) 100%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes flicker {
+    0%,
+    100% {
+      opacity: 0.22;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+  body::before {
+    animation: flicker 5s ease-in-out infinite;
+  }
+}
+/* Papier jauni */
+.paper {
+  background-color: #e8dcb8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .5 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+}
+/* Bords de pellicule */
+.film {
+  background-color: #14120f;
+  background-image: radial-gradient(
+    circle,
+    rgba(232, 220, 184, 0.75) 4px,
+    transparent 5px
+  );
+  background-size: 20px 24px;
+  background-position: center;
+}
+.poster-title {
+  text-shadow: 3px 3px 0 #a31d1d;
+}
+/* Lien de la page actuelle (classe ajoutée par Vue Router) */
+nav .router-link-exact-active {
+  @apply border-ocre bg-ocre text-encre;
+}
 </file>
 
 <file path="src/main.js">
