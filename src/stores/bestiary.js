@@ -117,4 +117,17 @@ export const useBestiaryStore = defineStore("bestiary", () => {
     remove,
     add,
   };
+},
+{
+  // pinia-plugin-persistedstate : sauvegarde automatique dans localStorage
+  persist: {
+    key: "bestiaire-v1",
+    pick: ["creatures"],
+    // Données absentes ou d'une ancienne version : retour aux créatures de départ
+    afterHydrate: ({ store }) => {
+      if (!Array.isArray(store.creatures)) {
+        store.creatures = structuredClone(DEFAULT_CREATURES);
+      }
+    },
+  },
 });
