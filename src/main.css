@@ -81,3 +81,7 @@ body::after {
 .poster-title {
   text-shadow: 3px 3px 0 #a31d1d;
 }
+/* Lien de la page actuelle (classe ajoutée par Vue Router) */
+nav .router-link-exact-active {
+  @apply border-ocre bg-ocre text-encre;
+}
